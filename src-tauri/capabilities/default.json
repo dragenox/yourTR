@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window may only ask the user to confirm an action. No shell, file or network access.",
+  "windows": ["main"],
+  "permissions": ["dialog:allow-confirm"]
+}

@@ -14,3 +14,9 @@ coverage/
 # Local environment overrides
 .env.*
 !.env.example
+
+# Desktop build output
+src-tauri/target/
+src-tauri/binaries/
+src-tauri/resources/
+src-tauri/gen/
