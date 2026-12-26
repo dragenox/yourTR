@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+.DS_Store
+*.log
+
+# Local databases and their SQLite sidecar files
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Local environment overrides
+.env.*
+!.env.example
