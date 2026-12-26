@@ -4,12 +4,11 @@
 
 <h1 align="center">YourTR</h1>
 
-<hr />
-
 <p align="center">Local First ITR Filing Assistant.</p>
 
 <p align="center"><a href="https://github.com/dragenox/yourTR">Comming Soon</a></p>
 
+## Descritption
 **Disclaimer: AI-assisted, human-directed open-source development.**
 
 YourTR is a local-first Indian Income Tax Return (ITR) preparation assistant that simplifies tax filing through a guided, step-by-step experience. It helps individuals organise financial documents, import bank statements, categorise transactions, reconcile income, identify deductions, determine applicable ITR forms, compare tax regimes, and calculate taxes. All personal financial data and processing remain securely on the user's device.
