@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { api } from './platform/api.js';
-import { confirmAction, printPage } from './platform/system.js';
 import { formatInputRupees, formatRupees, parseInputRupees } from '../shared/format.js';
 
+const api = async <T,>(path: string, init?: RequestInit): Promise<T> => {
+  const response = await fetch(`/api${path}`, { ...init, headers: { 'content-type': 'application/json', ...(init?.headers || {}) } });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error || 'Could not save that change.');
+  return body as T;
+};
 const json = (value: unknown) => JSON.stringify(value);
 const steps = ['Profile', 'Income sources', 'Records', 'Review transactions', 'Match records', 'Tax savings', 'Return form', 'Tax estimate', 'Review', 'Filing checklist'];
 const questions = [
@@ -143,7 +147,7 @@ export default function App() {
     await refresh(data.workspace.id);
   });
   const deleteWorkspace = () => data && run(async () => {
-    if (!(await confirmAction('Delete this local workspace and its saved data? This cannot be undone.'))) return;
+    if (!window.confirm('Delete this local workspace and its saved data? This cannot be undone.')) return;
     await api(`/workspaces/${data.workspace.id}`, { method: 'DELETE' }); await refresh(); setStep(0); setActiveResult(null);
   });
 
@@ -237,7 +241,7 @@ function TaxStep({ amounts, setAmounts, calculate, result, busy, residency }: { 
 }
 function ReviewStep({ result }: { result: Calculation | null }) { return <><SectionHead number="09" title="Review the estimate and open questions" description="Use this page to see what is included, what changed the estimate and what still needs your attention." />{result ? <><EligibilityCard result={result} /><RegimeComparison result={result} /><div className="info-box"><strong>Calculation scope</strong><p>{result.scopeNote}</p><p>Rule package: {result.ruleVersion}. Calculated {new Date(result.calculatedAt).toLocaleString()}.</p></div></> : <div className="empty-panel"><strong>No calculation yet</strong><p>Enter supported income and choose Calculate both regimes.</p></div>}</>; }
 function PrepareStep({ result, workspace }: { result: Calculation | null; workspace: Workspace }) {
-  return <><SectionHead number="10" title="Prepare your filing handoff" description="Create a local review printout, then use the official Income Tax Department portal to finish and verify filing." />{result ? <div className="print-report"><div className="report-head"><span className="brand-mark">YTR</span><div><h2>YourTR preparation summary</h2><p>{workspace.name} · {result.period}</p></div></div><EligibilityCard result={result} /><RegimeComparison result={result} /><h3>Before filing</h3><ul className="plain-checklist"><li>Confirm income amounts against source documents and AIS/TIS.</li><li>Confirm TDS and tax payment credits against official records.</li><li>Review the candidate ITR form and answer every open eligibility question.</li><li>Enter the final figures in the official portal and verify the filed return there.</li></ul><p className="muted small-copy">This summary does not submit a return. It contains no PAN or Aadhaar.</p><button className="button primary" onClick={() => void printPage()}>Print or save as PDF</button></div> : <div className="empty-panel"><strong>Run an estimate first</strong><p>Your preparation summary will appear after you calculate.</p></div>}</>;
+  return <><SectionHead number="10" title="Prepare your filing handoff" description="Create a local review printout, then use the official Income Tax Department portal to finish and verify filing." />{result ? <div className="print-report"><div className="report-head"><span className="brand-mark">YTR</span><div><h2>YourTR preparation summary</h2><p>{workspace.name} · {result.period}</p></div></div><EligibilityCard result={result} /><RegimeComparison result={result} /><h3>Before filing</h3><ul className="plain-checklist"><li>Confirm income amounts against source documents and AIS/TIS.</li><li>Confirm TDS and tax payment credits against official records.</li><li>Review the candidate ITR form and answer every open eligibility question.</li><li>Enter the final figures in the official portal and verify the filed return there.</li></ul><p className="muted small-copy">This summary does not submit a return. It contains no PAN or Aadhaar.</p><button className="button primary" onClick={() => window.print()}>Print or save as PDF</button></div> : <div className="empty-panel"><strong>Run an estimate first</strong><p>Your preparation summary will appear after you calculate.</p></div>}</>;
 }
 function SectionHead({ number, title, description }: { number: string; title: string; description: string }) { return <div className="section-head"><span className="section-number">{number}</span><div><h2>{title}</h2><p>{description}</p></div></div>; }
 function EligibilityCard({ result }: { result: Calculation }) { return <div className={`eligibility-card ${result.eligibility.ready ? 'ready' : 'needs-review'}`}><div className="eligibility-title"><div><small>Likely form path</small><strong>{result.eligibility.candidateForm}</strong></div><span className="status-chip">{result.eligibility.ready ? 'Supported scope' : 'Needs review'}</span></div><p>{result.eligibility.supportStatus}</p>{result.eligibility.blockers.length > 0 && <ul>{result.eligibility.blockers.map((item) => <li key={item}>{item}</li>)}</ul>}</div>; }
