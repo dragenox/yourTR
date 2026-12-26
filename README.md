@@ -1,4 +1,14 @@
-# YourTR
+<p align="center">
+  <img src="assets/yourtr-logo.svg" alt="YourTR logo" width="128" height="128" />
+</p>
+
+<h1 align="center">YourTR</h1>
+
+<hr />
+
+<p align="center">Local First ITR Filing Assistant.</p>
+
+<p align="center"><a href="https://github.com/dragenox/yourTR">Comming Soon</a></p>
 
 **Disclaimer: AI-assisted, human-directed open-source development.**
 
