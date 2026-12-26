@@ -1,5 +1,9 @@
 # YourTR
 
+**Disclaimer: AI-assisted, human-directed open-source development.**
+
+YourTR is a local-first Indian Income Tax Return (ITR) preparation assistant that simplifies tax filing through a guided, step-by-step experience. It helps individuals organise financial documents, import bank statements, categorise transactions, reconcile income, identify deductions, determine applicable ITR forms, compare tax regimes, and calculate taxes. All personal financial data and processing remain securely on the user's device.
+
 YourTR is a local-first Indian individual income tax return preparation assistant. It runs a Node.js service and a browser interface on `127.0.0.1`. It does not create an account, ask for PAN, connect to a bank or submit a return.
 
 ## Start the app
