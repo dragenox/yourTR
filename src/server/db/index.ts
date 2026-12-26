@@ -4,16 +4,10 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { drizzle } from 'drizzle-orm/node-sqlite';
 import * as schema from './schema.js';
-import { copyLegacyDatabase } from './migrate-location.js';
 
-const browserDataDir = join(homedir(), '.yourtr');
-const dataDir = process.env.YOURTR_DATA_DIR || browserDataDir;
+const dataDir = join(homedir(), '.yourtr');
 mkdirSync(dataDir, { recursive: true });
-const databasePath = join(dataDir, 'yourtr.sqlite');
-// The desktop app asks for data saved by the browser version to be carried over once.
-if (process.env.YOURTR_COPY_BROWSER_DATA === '1') copyLegacyDatabase(join(browserDataDir, 'yourtr.sqlite'), databasePath);
-export const sqlite = new DatabaseSync(databasePath);
-sqlite.exec('PRAGMA busy_timeout = 5000');
+export const sqlite = new DatabaseSync(join(dataDir, 'yourtr.sqlite'));
 sqlite.exec('PRAGMA foreign_keys = ON');
 sqlite.exec(`
   CREATE TABLE IF NOT EXISTS workspaces (

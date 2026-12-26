@@ -1,21 +1,16 @@
 import express from 'express';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { db, sqlite } from './db/index.js';
 import { answers, bankTransactions, importBatches, profiles, snapshots, taxInputs, workspaces } from './db/schema.js';
 import { parseBankCsv } from './csv.js';
-import { requireToken } from './access.js';
 import { calculateBothRegimes, determineEligibility, RULE_VERSION, type EligibilityAnswers, type Residency, type TaxInputs } from '../shared/tax.js';
 
 const app = express();
 app.disable('x-powered-by');
-// Set only by the desktop app, so other programs and web pages cannot use its local service.
-const apiToken = process.env.YOURTR_API_TOKEN;
-if (apiToken) app.use(requireToken(apiToken));
 app.use(express.json({ limit: '6mb' }));
 const now = () => Date.now();
 const questionKeys = ['sourceSalary', 'sourceInterest', 'sourceDividends', 'sourcePension', 'business', 'propertyIncome', 'otherIncome', 'capitalGains', 'foreignIncomeOrAssets', 'companyDirector', 'unlistedShares', 'deferredEsop', 'section194N', 'losses', 'specialRateIncome', 'agricultureOver5000'] as const;
@@ -193,23 +188,12 @@ app.delete('/api/workspaces/:id', (req, res) => {
   res.json({ deleted: true });
 });
 
-if (process.env.YOURTR_DESKTOP !== '1') {
+{
   const clientDir = join(process.cwd(), 'dist', 'client');
   if (existsSync(clientDir)) {
     app.use(express.static(clientDir));
     app.get(/.*/, (_req, res) => res.sendFile(join(clientDir, 'index.html')));
   }
 }
-// Port 0 lets the operating system pick a free port (used by the desktop app).
-const server = app.listen(Number(process.env.YOURTR_PORT || 4174), '127.0.0.1', (error?: Error) => {
-  if (error) { console.error(`YourTR local service could not start: ${error.message}`); process.exit(1); }
-  const { port } = server.address() as AddressInfo;
-  if (process.env.YOURTR_DESKTOP === '1') console.log(`YOURTR_READY ${JSON.stringify({ port })}`);
-  else console.log(`YourTR local service ready at http://127.0.0.1:${port}`);
-});
-
-// The desktop app keeps our input open. When it closes (normal exit or crash), stop as well.
-if (process.env.YOURTR_DESKTOP === '1') {
-  const shutdown = () => { sqlite.close(); process.exit(0); };
-  process.stdin.on('end', shutdown).on('error', shutdown).resume();
-}
+const port = Number(process.env.YOURTR_PORT || 4174);
+app.listen(port, '127.0.0.1', () => console.log(`YourTR local service ready at http://127.0.0.1:${port}`));

@@ -11,16 +11,9 @@
     "build": "tsc -p tsconfig.server.json && vite build",
     "start": "node dist/server/index.js",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "dev:ui": "vite --host 127.0.0.1",
-    "tauri": "tauri",
-    "desktop:prepare": "node scripts/prepare-sidecar.mjs",
-    "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.13.0",
-    "@tauri-apps/plugin-dialog": "^2.9.0",
     "drizzle-orm": "^1.0.0-rc.6",
     "express": "latest",
     "react": "latest",
@@ -28,7 +21,6 @@
     "zod": "latest"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.13.1",
     "@types/express": "latest",
     "@types/node": "latest",
     "@types/react": "latest",
