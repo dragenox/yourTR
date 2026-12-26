@@ -1,0 +1,11 @@
+{
+  "version": "24.24.0",
+  "targets": {
+    "x86_64-unknown-linux-gnu": { "package": "node-linux-x64", "integrity": "sha512-xYN4A7XAcYxmqIBttSk7fqc+bJzsZoID7vOkRt0Q15P21Sjc9NdoOQWk94YYs8LQNaCUhN7P0Kz0quC7Q6+/TA==" },
+    "aarch64-unknown-linux-gnu": { "package": "node-linux-arm64", "integrity": "sha512-pxQg6NSyNSbDkc/kp1M+AiVWL5piml+GwA7qVlho/cwdJ/7EHbxWGlyM4rnaDtsSN6opRIRQb3mt0tzoslDotQ==" },
+    "aarch64-apple-darwin": { "package": "node-bin-darwin-arm64", "integrity": "sha512-K2qDM8Gh8QKeRPyQ+Vm6LVXUcRQMahAuilrwoIos2/FOJGhvOCjpKTE844ccDZIJRHeoJ33bfWfwq/me3DN48g==" },
+    "x86_64-apple-darwin": { "package": "node-darwin-x64", "integrity": "sha512-11V3EhiGgaRnbDTYexypg1AsFdXWrU+dzH5P+/vAuuJ2gEHGV8BCdiMpp7yFIvhZNsoIa4hG3qeidNkbheT2rQ==" },
+    "x86_64-pc-windows-msvc": { "package": "node-win-x64", "integrity": "sha512-3ZX45wc1m2tT3N/wBIqR2WlsmrdjJXJmjx99iR8PeYEdf0ZnYdSGPXITCanxm9fWG9fGSvi7YePeBhoiM4lqvw==" },
+    "aarch64-pc-windows-msvc": { "package": "node-win-arm64", "integrity": "sha512-oAoLx3asRFW+7hUCHErz8pcKQDNAvcD2lVVwQA8ao4AKvjScR98WEl6vpGcG7yixyGPtMSfD5Hv3txyaNA/K1g==" }
+  }
+}
